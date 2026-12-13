@@ -1,6 +1,8 @@
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { reviews } from '@/data/reviews';
 import { AMAZON_LINK_REL, amazonUrl } from '@/lib/amazon';
+import { AMAZON_DISCLOSURE } from '@/lib/site';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -25,7 +27,7 @@ export default async function ReviewPage({ params }: Props) {
       <h1 className="serif mt-5 text-6xl leading-[0.95] tracking-[-0.055em] md:text-8xl">{review.title}</h1>
       <p className="mt-8 text-2xl leading-9 text-stone-700">{review.summary}</p>
       <div className="mt-10 rounded-[2rem] border border-amber-200 bg-amber-50 p-6 text-amber-950">
-        <strong>Disclosure:</strong> This page is prepared for an affiliate review site. If affiliate links are added later, we may earn a commission at no extra cost to you. This note does not claim hands-on testing unless explicitly stated.
+        <strong>Disclosure:</strong> {AMAZON_DISCLOSURE} If you buy through an Amazon link on this page, ProofGear may earn a commission at no extra cost to you. This page is a research note: it does not claim hands-on testing. <Link className="underline" href="/affiliate-disclosure">Full disclosure</Link>.
       </div>
       <section className="mt-12 grid gap-8 md:grid-cols-[0.55fr_1fr]">
         <div className="rounded-[2rem] bg-stone-950 p-8 text-white">

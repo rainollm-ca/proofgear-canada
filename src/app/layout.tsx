@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Script from 'next/script';
 import './globals.css';
 import { SiteHeader } from '@/components/site-header';
+import { SiteFooter } from '@/components/site-footer';
 import { ProgressBar } from '@/components/motion';
 
 const ga4MeasurementId = process.env.NEXT_PUBLIC_GA4_MEASUREMENT_ID;
@@ -31,11 +32,7 @@ gtag('config', '${ga4MeasurementId}');`}
         <ProgressBar />
         <SiteHeader />
         {children}
-        <footer className="mx-auto max-w-7xl px-5 py-12 text-sm text-stone-500">
-          <div className="border-t border-stone-200 pt-8">
-            ProofGear Canada is an independent review project. Affiliate links may earn commission. No fake hands-on testing.
-          </div>
-        </footer>
+        <SiteFooter />
       </body>
     </html>
   );
