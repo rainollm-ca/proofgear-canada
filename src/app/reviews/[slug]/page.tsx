@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation';
 import { reviews } from '@/data/reviews';
+import { AMAZON_LINK_REL, amazonUrl } from '@/lib/amazon';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -17,6 +18,7 @@ export default async function ReviewPage({ params }: Props) {
   const { slug } = await params;
   const review = reviews.find((item) => item.slug === slug);
   if (!review) notFound();
+  const amazonLink = amazonUrl(review.asin);
   return (
     <main className="mx-auto max-w-4xl px-5 py-20">
       <div className="mono text-xs uppercase tracking-[0.28em] text-stone-500">{review.category} · Research note · May 22, 2026</div>
@@ -41,10 +43,9 @@ export default async function ReviewPage({ params }: Props) {
       <section className="mt-12 rounded-[2rem] border border-stone-200 bg-white/70 p-8">
         <h2 className="serif text-4xl tracking-[-0.04em]">Bottom line</h2>
         <p className="mt-4 text-xl leading-8 text-stone-700">{review.verdict}</p>
-        {(review.affiliateUrl || review.productUrl) && (
+        {amazonLink && (
           <div className="mt-8 flex flex-wrap gap-3">
-            {review.affiliateUrl && <a className="rounded-full bg-stone-950 px-5 py-3 text-sm font-bold text-white" href={review.affiliateUrl} rel="nofollow sponsored noopener noreferrer" target="_blank">Check affiliate link</a>}
-            {review.productUrl && <a className="rounded-full border border-stone-300 px-5 py-3 text-sm font-bold text-stone-900" href={review.productUrl} rel="noopener noreferrer" target="_blank">Product source</a>}
+            <a className="rounded-full bg-stone-950 px-5 py-3 text-sm font-bold text-white" href={amazonLink} rel={AMAZON_LINK_REL} target="_blank">View on Amazon</a>
           </div>
         )}
       </section>

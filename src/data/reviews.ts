@@ -11,8 +11,8 @@ export type Review = {
   points: string[];
   score: number;
   tag: ReviewTag;
-  productUrl?: string;
-  affiliateUrl?: string;
+  /** Amazon product ID (ASIN), 10 characters. The link is built in src/lib/amazon.ts. */
+  asin?: string;
   updatedAt?: string;
 };
 
