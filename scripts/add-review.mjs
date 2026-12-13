@@ -11,6 +11,18 @@ const rl = readline.createInterface({ input, output });
 const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 80);
 const ask = async (q, fallback = '') => (await rl.question(`${q}${fallback ? ` [${fallback}]` : ''}: `)).trim() || fallback;
 
+
+// Reviews store only the Amazon product ID. The tagged link is built at
+// build time from NEXT_PUBLIC_AMAZON_TAG (see src/lib/amazon.ts), so never
+// paste a tagged link or a tag into the data.
+const parseAsin = (value) => {
+  if (!value) return '';
+  const fromUrl = value.match(/\/(?:dp|gp\/product|gp\/aw\/d)\/([A-Za-z0-9]{10})(?:[/?#]|$)/);
+  const asin = (fromUrl ? fromUrl[1] : value).toUpperCase();
+  if (!/^[A-Z0-9]{10}$/.test(asin)) throw new Error('Product ID must be a 10-character ASIN or an Amazon product page link');
+  return asin;
+};
+
 const title = await ask('Title');
 const slug = await ask('Slug', slugify(title));
 const existingIndex = reviews.findIndex((r) => r.slug === slug);
@@ -29,8 +41,7 @@ const review = {
   ].filter(Boolean),
   score: Number(await ask('Score 0-100', String(existing.score ?? 75))),
   tag: await ask('Tag Buy/Skip/Wait/Check', existing.tag || 'Check'),
-  productUrl: await ask('Product/review link', existing.productUrl || ''),
-  affiliateUrl: await ask('Affiliate link/tagged Amazon link if available', existing.affiliateUrl || ''),
+  asin: parseAsin(await ask('Amazon product ID (ASIN) or product page link, empty for none', existing.asin || '')),
   updatedAt: new Date().toISOString().slice(0, 10),
 };
 
